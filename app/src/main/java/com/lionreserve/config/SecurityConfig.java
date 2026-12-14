@@ -101,7 +101,9 @@ public class SecurityConfig {
                                 "/signup.html",
                                 "/css/**",
                                 "/js/**",
-                                "/favicon.ico"
+                                "/favicon.ico",
+                                "/api/version",
+                                "/actuator/health"
                         ).permitAll()
 
                         // 일반 직원 화면
