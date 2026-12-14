@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LionReserve | 직원</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/common.js" defer></script>
+    <script src="/js/user.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <h1>LionReserve</h1>
+
+    <div>
+        <span id="userInfo"></span>
+        <button onclick="logout()">로그아웃</button>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>직원 메뉴</h3>
+        <a href="#resources">공유 자원 조회</a>
+        <a href="#reservation">예약 신청</a>
+        <a href="#myReservations">내 예약 관리</a>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- 공유 자원 조회 -->
+        <section class="panel" id="resources">
+
+            <h2>공유 자원 조회</h2>
+            <p>회의실 및 공용 장비의 이용 상태를 확인하세요.</p>
+
+            <form id="searchForm" class="filters">
+
+                <select id="searchType">
+                    <option value="">전체 유형</option>
+                    <option value="ROOM">회의실</option>
+                    <option value="EQUIPMENT">공용 장비</option>
+                </select>
+
+                <select id="searchStatus">
+                    <option value="">전체 상태</option>
+                    <option value="AVAILABLE">사용 가능</option>
+                    <option value="MAINTENANCE">점검 중</option>
+                    <option value="UNAVAILABLE">사용 불가</option>
+                </select>
+
+                <input type="text" id="searchName"
+                       placeholder="자원 이름">
+
+                <input type="text" id="searchLocation"
+                       placeholder="위치">
+
+                <input type="number" id="searchCapacity"
+                       placeholder="최소 수용 인원" min="1">
+
+                <button type="submit">검색</button>
+
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>번호</th>
+                        <th>자원 이름</th>
+                        <th>유형</th>
+                        <th>위치</th>
+                        <th>상태</th>
+                        <th>관리</th>
+                    </tr>
+                    </thead>
+                    <tbody id="resourceList"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="prevPage" type="button" disabled>
+                    이전
+                </button>
+
+                <span id="pageInfo">0 / 0</span>
+
+                <button id="nextPage" type="button" disabled>
+                    다음
+                </button>
+            </div>
+
+            <pre id="resourceDetail" class="detail-box" hidden></pre>
+
+        </section>
+
+        <!-- 예약 신청 -->
+        <section class="panel" id="reservation">
+
+            <h2>예약 신청</h2>
+            <p>예약 시간은 한국 시간(KST) 기준이며 최대 4시간입니다.</p>
+
+            <form id="reservationForm" method="post">
+
+                <label for="resourceId">예약 대상 자원 번호</label>
+                <input type="number" id="resourceId" readonly required>
+
+                <label for="selectedResource">예약 대상 자원 이름</label>
+                <input type="text" id="selectedResource" readonly>
+
+                <label for="startTime">시작 시간</label>
+                <input type="datetime-local" id="startTime" required>
+
+                <label for="endTime">종료 시간</label>
+                <input type="datetime-local" id="endTime" required>
+
+                <label for="purpose">사용 목적</label>
+                <textarea id="purpose"
+                          placeholder="사용 목적을 입력하세요"
+                          maxlength="255" required></textarea>
+
+                <button type="submit">예약 신청</button>
+
+            </form>
+
+        </section>
+
+        <!-- 본인 예약 관리 -->
+        <section class="panel" id="myReservations">
+
+            <h2>내 예약 관리</h2>
+            <p>본인의 예약 내역을 확인하고 관리할 수 있습니다.</p>
+
+            <form id="reservationSearchForm" class="filters">
+
+                <select id="reservationStatus">
+                    <option value="">전체 상태</option>
+                    <option value="PENDING">승인 대기</option>
+                    <option value="APPROVED">예약 승인</option>
+                    <option value="REJECTED">예약 반려</option>
+                    <option value="CANCELLED">예약 취소</option>
+                    <option value="COMPLETED">반납 완료</option>
+                    <option value="NO_SHOW">노쇼</option>
+                </select>
+
+                <input type="date" id="reservationStartDate"
+                       aria-label="조회 시작 날짜">
+
+                <input type="date" id="reservationEndDate"
+                       aria-label="조회 종료 날짜">
+
+                <input type="number" id="reservationResourceId"
+                       placeholder="자원 번호" min="1">
+
+                <button type="submit">검색</button>
+
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>예약 번호</th>
+                        <th>자원 번호</th>
+                        <th>시작 시간</th>
+                        <th>종료 시간</th>
+                        <th>사용 목적</th>
+                        <th>상태</th>
+                        <th>관리</th>
+                    </tr>
+                    </thead>
+                    <tbody id="reservationList"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="reservationPrevPage" type="button" disabled>
+                    이전
+                </button>
+
+                <span id="reservationPageInfo">0 / 0</span>
+
+                <button id="reservationNextPage" type="button" disabled>
+                    다음
+                </button>
+            </div>
+
+            <pre id="reservationDetail" class="detail-box" hidden></pre>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

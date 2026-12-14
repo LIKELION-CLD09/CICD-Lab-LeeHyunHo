@@ -1,0 +1,51 @@
+services:
+  # Spring Boot 애플리케이션
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lionreserve-app
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Asia/Seoul
+      DB_URL: "jdbc:mysql://db:3306/lionreserve?serverTimezone=Asia/Seoul&characterEncoding=UTF-8"
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - lionreserve-network
+
+  # MySQL 데이터베이스
+  db:
+    image: mysql:8.0
+    container_name: lionreserve-db
+    environment:
+      TZ: Asia/Seoul
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: lionreserve
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" \"$$MYSQL_DATABASE\" -e 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - lionreserve-network
+
+# 데이터 영속성
+volumes:
+  mysql-data:
+
+# 컨테이너 내부 네트워크
+networks:
+  lionreserve-network:
+    driver: bridge
