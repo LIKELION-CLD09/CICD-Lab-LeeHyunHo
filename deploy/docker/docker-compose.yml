@@ -1,0 +1,51 @@
+services:
+  # Blue 슬롯 (v1)
+  app-blue:
+    image: my-app:v1
+    container_name: app-blue
+    env_file:
+      - ../../app/.env
+    environment:
+      APP_VERSION: v1
+      APP_COLOR: blue
+      DB_URL: "jdbc:mysql://lionreserve-db:3306/lionreserve?serverTimezone=Asia/Seoul&characterEncoding=UTF-8"
+    ports:
+      - "8081:8080"
+    networks:
+      - bg-net
+
+  # Green 슬롯 (v2)
+  app-green:
+    image: my-app:v2
+    container_name: app-green
+    env_file:
+      - ../../app/.env
+    environment:
+      APP_VERSION: v2
+      APP_COLOR: green
+      DB_URL: "jdbc:mysql://lionreserve-db:3306/lionreserve?serverTimezone=Asia/Seoul&characterEncoding=UTF-8"
+    ports:
+      - "8082:8080"
+    networks:
+      - bg-net
+
+  # Nginx 리버스 프록시
+  nginx:
+    image: nginx:alpine
+    container_name: bg-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../nginx/service-env.inc:/etc/nginx/conf.d/service-env.inc:ro
+    depends_on:
+      - app-blue
+      - app-green
+    networks:
+      - bg-net
+
+# 기존 Blue-Green 네트워크 사용
+networks:
+  bg-net:
+    external: true
+    name: bg-net
