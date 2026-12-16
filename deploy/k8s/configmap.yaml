@@ -1,0 +1,10 @@
+# K8s 내부의 mysql Service를 통해 연결하도록
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: deploy-lab
+data:
+  TZ: Asia/Seoul
+  DB_URL: "jdbc:mysql://mysql:3306/lionreserve?serverTimezone=Asia/Seoul&characterEncoding=UTF-8"
+  MYSQL_DATABASE: lionreserve
