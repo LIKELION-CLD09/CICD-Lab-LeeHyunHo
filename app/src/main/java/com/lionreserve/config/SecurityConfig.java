@@ -143,6 +143,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/reservations/**")
                         .hasRole("USER")
 
+                        // MinIO 파일 관리 API
+                        .requestMatchers(
+                                "/api/files",
+                                "/api/files/**"
+                        ).hasRole("ADMIN")
+
                         .anyRequest().denyAll()
                 )
 
