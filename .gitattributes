@@ -1,0 +1,5 @@
+# Linux Runner 줄바꿈 호환성
+*.sh text eol=lf
+gradlew text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
