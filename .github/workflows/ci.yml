@@ -6,6 +6,7 @@ on:
     paths:
       - 'app/**'
       - '.github/workflows/ci.yml'
+      - '.github/workflows/build-push.yml'
 
   pull_request:
     branches: [main]
