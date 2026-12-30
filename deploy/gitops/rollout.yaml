@@ -1,0 +1,60 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: my-app-gitops
+  namespace: deploy-lab
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: my-app-gitops
+  template:
+    metadata:
+      labels:
+        app: my-app-gitops
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: my-app
+          image: ghcr.io/likelion-cld09/cicd-lab-leehyunho:sha-386af42
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: S3_ENDPOINT
+              value: "http://host.minikube.internal:9000"
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+            - secretRef:
+                name: app-s3-secret
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+  strategy:
+    canary:
+      steps:
+        - setWeight: 50
+        - pause: { duration: 15s }
+        - setWeight: 100
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app-gitops-svc
+  namespace: deploy-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: my-app-gitops
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
