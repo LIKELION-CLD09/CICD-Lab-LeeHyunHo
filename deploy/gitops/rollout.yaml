@@ -18,7 +18,7 @@ spec:
         - name: ghcr-secret
       containers:
         - name: my-app
-          image: ghcr.io/likelion-cld09/cicd-lab-leehyunho:sha-386af42
+          image: ghcr.io/likelion-cld09/cicd-lab-leehyunho:sha-a8e306b
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
