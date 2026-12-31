@@ -1,17 +1,8 @@
 name: Spring Boot CI
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'app/**'
-      - '.github/workflows/ci.yml'
-      - '.github/workflows/build-push.yml'
-
   pull_request:
     branches: [main]
-
-  workflow_dispatch:
 
 jobs:
   build-and-test:
